@@ -41,7 +41,7 @@ import development_plots       # noqa: E402
 
 # ==========================================================================
 # >>> CONFIG <<<
-DATA_ROOT = "/path/to/analyzable_outputs"
+DATA_ROOT = "/Users/emilydale/ferret_recordings"
 
 # Which sessions: a glob pattern inside DATA_ROOT, or an explicit list of folder names/paths.
 SESSIONS = "session_*"

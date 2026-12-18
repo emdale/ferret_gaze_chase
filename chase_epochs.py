@@ -76,7 +76,7 @@ import pandas as pd
 # Running `python chase_epochs.py` with no arguments uses these values.
 # (Command-line arguments, if given, still take priority.)
 # ==========================================================================
-SESSION_PATH = "/path/to/analyzable_outputs/session_YYYY-MM-DD_ferret_ID_E00/full_recording/analyzable_output"
+SESSION_PATH = "/Users/emilydale/ferret_recordings"
 MODE = "run"          # "run" = analyse this session, "inspect" = print file/column layout
 OUTPUT_DIR = None     # None -> <SESSION_PATH>/chase_analysis ; or a path string
 # ==========================================================================

@@ -21,3 +21,6 @@ __pycache__/
 .ipynb_checkpoints/
 .vscode/
 .DS_Store
+
+# --- uv virtual environment (recreated by `uv sync`) ---
+.venv/

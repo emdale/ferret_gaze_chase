@@ -1,0 +1,19 @@
+[project]
+name = "ferret-chase-gaze"
+version = "0.1.0"
+description = "Chase detection and Michaiel-style gaze analysis for freely moving developing ferrets"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pyarrow>=12",
+    "statsmodels>=0.14",
+]
+
+[tool.uv]
+# These are standalone scripts, not an installable package:
+# uv only creates the virtual environment and installs the dependencies.
+package = false

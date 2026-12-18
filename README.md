@@ -4,16 +4,27 @@ Detects chases of a magnet-dragged toy in freely moving developing ferrets, anal
 the toy during those chases (after Michaiel, Abe & Niell 2020, *eLife*), and compares everything
 across development.
 
-## Setup
+## Setup (with uv)
 
-1. Install the packages: `pip install -r requirements.txt`
-2. Open `run_all_sessions.py` and set `DATA_ROOT` to the folder that contains your `session_*` folders
+This project uses [uv](https://docs.astral.sh/uv/) to manage Python and the packages.
+
+1. Install uv once (macOS/Linux): `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   (or `brew install uv`). Open a new terminal afterwards.
+2. In this folder, create the environment: `uv sync`
+   This makes a `.venv/` folder with Python 3.11 and the exact package versions in `uv.lock`.
+3. Open `run_all_sessions.py` and set `DATA_ROOT` to the folder that contains your `session_*` folders
    (it ships as the placeholder `/path/to/analyzable_outputs`).
-3. Run everything:
+4. Run everything:
 
 ```bash
-python run_all_sessions.py
+uv run python run_all_sessions.py
 ```
+
+`uv run` always uses this project's environment, so there is nothing to activate.
+In VS Code, choose the interpreter `.venv/bin/python` (Cmd+Shift+P → "Python: Select Interpreter")
+to run scripts with the Run button.
+
+Without uv: `pip install -r requirements.txt`, then `python run_all_sessions.py`.
 
 The other scripts can also be run on their own. Each has its own path setting at the top
 (`SESSION_PATH`, `SUMMARY_FILES` or `SESSIONS_GLOB`), or you can pass a folder on the command line.
@@ -170,4 +181,4 @@ All angles from world-frame 3D geometry, so no sign conventions are assumed.
 3. Look at `toy_tracking_quality_all_sessions.csv` before trusting session exclusion.
 4. Put any change in `PARAM_OVERRIDES` so every session uses it, then re-run with all switches on.
 
-Requirements (`requirements.txt`): `numpy pandas scipy matplotlib pyarrow statsmodels`.
+Requirements: `numpy pandas scipy matplotlib pyarrow statsmodels` (pinned in `uv.lock`; also listed in `requirements.txt` for pip).
